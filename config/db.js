@@ -1,0 +1,34 @@
+// const mongoose = require('mongoose');
+
+// const connectDb = async () => {
+//   try {
+//     const conn = await mongoose.connect(process.env.MONGO_URI);
+//     console.log(`MongoDB Connected: In ${conn.connection.host} sucessfully`);
+//   } catch (error) {
+//     console.error(error.message);
+//     process.exit(1);
+//   }
+// };
+
+// module.exports = connectDb;
+
+
+
+const path = require('path');
+require('dotenv').config({
+  path: path.resolve(__dirname, '../.env'),
+});
+
+const mongoose = require('mongoose');
+
+const connectDb = async () => {
+  try {
+    const conn = await mongoose.connect(process.env.MONGO_URI);
+    console.log(`MongoDB Connected: ${conn.connection.host}`);
+  } catch (error) {
+    console.error(" MongoDB connection error:", error.message);
+    process.exit(1);
+  }
+};
+
+module.exports = connectDb;
